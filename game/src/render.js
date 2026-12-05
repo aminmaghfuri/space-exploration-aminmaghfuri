@@ -59,6 +59,7 @@ export function render(ctx, state, world) {
   drawComet(ctx, world.comet);
   drawScanPulse(ctx, state);
   drawShip(ctx, state.ship, t);
+  drawDiscoveryBurst(ctx, state);
   ctx.restore();
   drawHud(ctx, state, world);
   if (state.mode === 'title') drawTitle(ctx);
@@ -141,15 +142,19 @@ function drawSite(ctx, site, state) {
     ctx.fillStyle = '#ffd76a';
     ctx.fillText(
       site.resource > 0 ? `${site.resource} Aetherium${an ? ' · ' + an.label : ''}` : (an ? an.label : ''),
-      site.x, site.y - site.radius - 16,
+      site.x, site.y - site.radius - 6,
     );
   } else {
     ctx.fillStyle = '#8fa3c8';
-    ctx.fillText('unscanned', site.x, site.y - site.radius - 16);
+    ctx.fillText('unscanned', site.x, site.y - site.radius - 6);
   }
   if (site.surveyed) {
     ctx.fillStyle = '#7be495';
     ctx.fillText('✓ SURVEYED', site.x, site.y + site.radius + 20);
+  } else if (site.revealed) {
+    // Scanned but not yet docked: the gap must read at a glance.
+    ctx.fillStyle = '#ffd76a';
+    ctx.fillText('SCANNED — DOCK TO SURVEY', site.x, site.y + site.radius + 20);
   } else if (site.harvested) {
     ctx.fillStyle = '#7be495';
     ctx.fillText('HARVESTED', site.x, site.y + site.radius + 20);
@@ -269,6 +274,30 @@ function drawScanPulse(ctx, state) {
   ctx.beginPath();
   ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
   ctx.stroke();
+}
+
+function drawDiscoveryBurst(ctx, state) {
+  // The moment a scan first reveals a site: a bright gold ring that swells
+  // outward plus sparks at fixed bearings, all fading with the burst's age.
+  // Fully determined by the burst's age — no randomness, so a staged frame
+  // renders the same burst every time.
+  const b = state.discovery;
+  if (!b) return;
+  const life = Math.max(0, 1 - b.age / 1.0);
+  const r = 30 + b.age * 180;
+  ctx.strokeStyle = `rgba(255, 215, 106, ${0.95 * life})`;
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.arc(b.x, b.y, r, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.fillStyle = `rgba(255, 236, 170, ${0.9 * life})`;
+  for (let i = 0; i < 10; i++) {
+    const ang = (i * Math.PI * 2) / 10;
+    const d = 20 + b.age * 220;
+    ctx.beginPath();
+    ctx.arc(b.x + Math.cos(ang) * d, b.y + Math.sin(ang) * d, 3, 0, Math.PI * 2);
+    ctx.fill();
+  }
 }
 
 function drawShip(ctx, ship, t) {

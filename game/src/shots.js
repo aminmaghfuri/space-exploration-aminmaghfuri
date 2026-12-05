@@ -51,29 +51,36 @@ export function applyShot(state, world, name) {
     return;
   }
   if (name === 'play') {
+    // The ship has just scanned Ostro and is closing in to dock it — the
+    // frame freezes the discovery burst over the site and shows, in one
+    // glance, that a scan is not a survey yet.
     state.mode = 'playing';
-    state.time = 57;
-    state.ship = { x: 1560, y: 380, vx: 40, vy: -20, angle: -0.5, thrusting: true };
-    state.fuel = 72;
-    state.timeLeft = 183;
+    state.time = 68;
+    state.ship = { x: 2750, y: 750, vx: -30, vy: -30, angle: -2.4, thrusting: true };
+    state.fuel = 55;
+    state.timeLeft = 172;
     state.resources = 57;
-    mark(world, 'Outpost Kestrel', { surveyed: true, revealed: true });
+    mark(world, 'Outpost Kestrel', { surveyed: true, revealed: true, harvested: true });
     mark(world, 'Cinder', { surveyed: true, revealed: true, harvested: true });
     mark(world, 'Vell', { surveyed: true, revealed: true, harvested: true });
+    // Ostro has been scanned (its resource is on screen) but never docked.
+    mark(world, 'Ostro', { revealed: true });
     state.target = siteByName(world, 'Ostro');
-    state.scanPulse = { x: 1520, y: 300, age: 0.6 };
+    state.scanPulse = { x: 2620, y: 620, age: 0.6 };
+    // Discovery burst frozen mid-bloom over Ostro, the site just found.
+    state.discovery = { x: 2620, y: 620, age: 0.6 };
     state.log = [];
-    logAt(state, 12, 'Scanned Cinder: 18 Aetherium, Fuel depot.');
     logAt(state, 31, 'Docked Cinder: +18 Aetherium, +40 fuel.');
     logAt(state, 44, 'Scanned Vell: 24 Aetherium, Derelict station.');
     logAt(state, 57, 'Docked Vell: +24 Aetherium, +15 salvage.');
+    logAt(state, 68, 'Scanned Ostro: 20 Aetherium, Ion storm.');
     centerCamera(state);
     return;
   }
   // end: the survey is complete.
   state.mode = 'complete';
   state.time = 179;
-  state.ship = { x: 940, y: 1680, vx: 0, vy: 0, angle: 0.4, thrusting: false };
+  state.ship = { x: 700, y: 1500, vx: 0, vy: 0, angle: 0.4, thrusting: false };
   state.fuel = 34;
   state.timeLeft = 61;
   state.resources = 158;
@@ -83,12 +90,15 @@ export function applyShot(state, world, name) {
   }
   mark(world, 'Cinder', { harvested: true });
   mark(world, 'Vell', { harvested: true });
+  mark(world, 'Ostro', { harvested: true });
+  mark(world, 'Nyx', { harvested: true });
   mark(world, 'Sable', { harvested: true });
+  mark(world, 'Outpost Kestrel', { harvested: true });
   state.target = null;
   state.scanPulse = null;
   state.log = [];
-  logAt(state, 118, 'Scanned Nyx: 30 Aetherium, Ancient beacon.');
-  logAt(state, 142, 'Beacon reveals every site in the sector.');
+  logAt(state, 118, 'Docked Ostro: +20 Aetherium, ion kick! -10 fuel.');
+  logAt(state, 142, 'Docked Nyx: +30 Aetherium, beacon reveals all.');
   logAt(state, 165, 'Docked Sable: +26 Aetherium, +25 crystal.');
   logAt(state, 179, 'SURVEY COMPLETE — all six sites charted.');
   centerCamera(state);

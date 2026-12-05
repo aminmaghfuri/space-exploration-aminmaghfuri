@@ -28,6 +28,7 @@ function createState(w) {
     resources: 0,
     target: null,
     scanPulse: null,
+    discovery: null,
     scanCooldown: 0,
     camera: { x: 0, y: 0 },
     log: [],
@@ -54,15 +55,14 @@ function doScan(state, world) {
   const site = scannableSite(world, state.ship);
   const comet = cometInRange(world, state.ship);
   if (site) {
-    site.revealed = true;
     const an = site.anomaly ? ANOMALIES[site.anomaly] : null;
-    if (!site.surveyed) {
-      site.surveyed = true;
+    if (!site.revealed) {
+      // First contact: the scan only reveals the site. It never charts it.
+      site.revealed = true;
+      state.discovery = { x: site.x, y: site.y, age: 0 };
       log(state, `Scanned ${site.name}: ${site.resource} Aetherium${an ? ', ' + an.label : ''}.`);
-      if (site.anomaly === 'beacon') {
-        for (const s of world.sites) s.revealed = true;
-        log(state, 'Ancient beacon reveals every site in the sector.');
-      }
+    } else if (!site.surveyed) {
+      log(state, `${site.name} mapped by sensors — dock to chart it.`);
     } else {
       log(state, `${site.name} already surveyed.`);
     }
@@ -170,6 +170,10 @@ function frame(now) {
     if (state.scanPulse) {
       state.scanPulse.age += dt;
       if (state.scanPulse.age > 1.2) state.scanPulse = null;
+    }
+    if (state.discovery) {
+      state.discovery.age += dt;
+      if (state.discovery.age > 1.0) state.discovery = null;
     }
     stepShip(state, input, dt);
     stepComet(world, dt);

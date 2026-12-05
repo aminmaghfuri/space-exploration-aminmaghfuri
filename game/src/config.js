@@ -39,4 +39,4 @@ export const SITES = [
   { name: 'Sable', kind: 'planet', x: 900, y: 1720, radius: 56, resource: 26, anomaly: 'crystal-field', color: '#4fc3a1', ring: false, craters: 7 },
 ];
 
-export const COMET = { name: "Hale's Comet", startX: 300, startY: 180, vx: 26, vy: 11, resource: 20 };
+export const COMET = { name: "Hale's Comet", startX: 300, startY: 300, vx: 26, vy: 11, resource: 20 };
