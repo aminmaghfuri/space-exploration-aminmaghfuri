@@ -8,17 +8,17 @@ Pilot the survey ship **SSV Lantern** across a seeded star sector. Six sites to
 chart — Outpost Kestrel, Cinder, Vell, Ostro, Nyx and Sable — each with its own
 resource and anomaly. Fuel and a 240-second mission clock turn every route into
 a decision: thrust burns fuel, drifting is free, scanning reveals a site's
-secrets, and docking harvests them.
+secrets, and only docking charts a site — and harvests its Aetherium.
 
 ## How to play
 
 - **WASD / arrows** — thrust (Newtonian drift, fuel burns while thrusting)
-- **SPACE** — scan the nearest site (reveals its resource and anomaly)
-- **E** — dock at a nearby site (harvests Aetherium, costs 5 seconds)
+- **SPACE** — scan the nearest site (reveals its resource and anomaly, but charts nothing)
+- **E** — dock at a nearby site (charts the site and harvests its Aetherium, costs 5 seconds)
 - **Click a planet** — set it as your target
 - **R** — restart the survey
 
-Win by surveying all six sites before your fuel or your clock runs out.
+Win by docking at all six sites before your fuel or your clock runs out.
 
 ## Run it
 
